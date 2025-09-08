@@ -10,6 +10,7 @@ PRODUCT_TYPES = (
     ('toilet cleaner', 'TOILET CLEANER'),
     ('cold drink', 'COLD DRINK'),
     ('snacks', 'SNACKS'),
+    ('others', 'OTHERS'),
 )
 
 MODES_OF_PAYMENT = (

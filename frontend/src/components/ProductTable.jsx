@@ -21,23 +21,38 @@ import Switch from '@mui/material/Switch';
 import DeleteIcon from '@mui/icons-material/Delete';
 import FilterListIcon from '@mui/icons-material/FilterList';
 import { visuallyHidden } from '@mui/utils';
+import axios from 'axios';
+import { alertTitleClasses } from '@mui/material/AlertTitle';
 
-function createData(id, name, quantity, expiry_date, mode_of_payment, category) {
+function createData(id, name, price, quantity, purchase_date, expiry_date, category, mode_of_payment ) {
   return {
     id,
     name,
+    price,
     quantity,
+    purchase_date,
     expiry_date,
-    mode_of_payment,
     category,
+    mode_of_payment
   };
 }
 
-const rows = [
-  createData(1, 'Dabur Toothpaste', 4, '2026-07-31', 'cash', 'toothpaste'),
-  createData(2, 'Fiama Di Wills Soap', 5, '2026-07-31', 'cash', 'body soap'),
-  createData(3, 'Vim Bar', 3, '2026-07-31', 'cash', 'utensil soap'),
-];
+const response = await axios.get(`${import.meta.env.VITE_API_URL}`)
+const data = response.data;
+
+const rows = data.map(item =>
+  createData(
+    item.id,
+    item.name,
+    item.price,
+    item.quantity,
+    item.purchase_date,
+    item.expiry_date,
+    item.category,
+    item.mode_of_payment
+  )
+);
+
 
 function descendingComparator(a, b, orderBy) {
   if (b[orderBy] < a[orderBy]) {
@@ -69,10 +84,22 @@ const headCells = [
     label: 'Name',
   },
   {
+    id: 'price',
+    numeric: true,
+    disablePadding: false,
+    label: 'Price',
+  },
+  {
     id: 'quantity',
     numeric: true,
     disablePadding: false,
     label: 'Quantity',
+  },
+  {
+    id: 'purchase_date',
+    numeric: true,
+    disablePadding: false,
+    label: 'Purchase Date',
   },
   {
     id: 'expiry_date',
@@ -81,17 +108,17 @@ const headCells = [
     label: 'Expiry Date',
   },
   {
-    id: 'mode_of_payment',
-    numeric: true,
-    disablePadding: false,
-    label: 'Mode of Payment',
-  },
-  {
     id: 'category',
     numeric: true,
     disablePadding: false,
     label: 'Category',
   },
+  {
+    id: 'mode_of_payment',
+    numeric: true,
+    disablePadding: false,
+    label: 'Mode of Payment',
+  }
 ];
 
 function EnhancedTableHead(props) {
@@ -100,6 +127,41 @@ function EnhancedTableHead(props) {
   const createSortHandler = (property) => (event) => {
     onRequestSort(event, property);
   };
+
+
+
+
+  ///////////////////////////////////////
+
+
+
+  // function ProductTable({ updateProduct }) {
+  // const [editRowId, setEditRowId] = useState(null);
+  // const [editForm, setEditForm] = useState({});
+
+  // const handleEditClick = (product) => {
+  //   setEditRowId(product.id);
+  //   setEditForm(product);
+  // };
+
+  // const handleInputChange = (e) => {
+  //   setEditForm({
+  //     ...editForm,
+  //     [e.target.name]: e.target.value,
+  //   });
+  // };
+
+  // const handleSaveClick = () => {
+  //   updateProduct(editRowId, editForm);
+  //   setEditRowId(null);
+  // };
+
+
+
+
+  ///////////////////////////////////////
+
+
 
   return (
     <TableHead>
@@ -316,7 +378,7 @@ export default function EnhancedTable() {
                       />
                     </TableCell>
                     <TableCell
-                      component="th"
+                      // component="th"
                       id={labelId}
                       scope="row"
                       padding="none"
@@ -324,10 +386,12 @@ export default function EnhancedTable() {
                       {row.id}
                     </TableCell>
                     <TableCell align="right">{row.name}</TableCell>
+                    <TableCell align="right">{row.price}</TableCell>
                     <TableCell align="right">{row.quantity}</TableCell>
+                    <TableCell align="right">{row.purchase_date}</TableCell>
                     <TableCell align="right">{row.expiry_date}</TableCell>
-                    <TableCell align="right">{row.mode_of_payment}</TableCell>
                     <TableCell align="right">{row.category}</TableCell>
+                    <TableCell align="right">{row.mode_of_payment}</TableCell>
                   </TableRow>
                 );
               })}

@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react'
 import axios from 'axios';
 import ProductTable from './components/ProductTable';
 
+import './App.css';
+
 function App() {
 
   const [data, setData] = useState([])
@@ -47,6 +49,31 @@ function App() {
     fetchData()
   }
 
+  // update the product
+
+  async function updateProduct(productId, updatedProduct) {
+    try {
+      const response = await axios.put(
+        `${import.meta.env.VITE_API_URL}/${productId}`,
+        updatedProduct,
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        }
+      );
+      // Update the local state with the updated product
+      setData(prev =>
+        prev.map(item => (item.id === productId ? response.data : item))
+      );
+    } catch (error) {
+      console.error('Error updating product:', error);
+    }
+  }
+
+
+  ///////////////////////
+
 
   useEffect( () => {
 
@@ -59,7 +86,7 @@ function App() {
 <div>
   <button onClick={addNewProduct}>Add a Product</button>
 
-    <ProductTable />
+    <ProductTable updateProduct={updateProduct} />
 
  </div>
 
